@@ -1,0 +1,330 @@
+// Mobile header and full-screen navigation. Load after layout/header.
+
+.site-header .site-header__mobile-left,
+.site-header .site-header__burger {
+    display: none;
+}
+
+.mobile-menu:not([open]) {
+    display: none;
+}
+
+html.kroyyork-mobile-open {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+@media (max-width: 991px) {
+    .site-header.has-mobile-menu .container {
+        max-width: 720px;
+    }
+
+    .site-header.has-mobile-menu .site-header__announcement {
+        min-height: 38px;
+        padding: 8px 12px;
+        font-size: 14px;
+        line-height: 1.357143;
+    }
+
+    .site-header.has-mobile-menu .site-header__inner {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        grid-template-rows: auto;
+        min-height: 50px;
+        gap: 0 8px;
+        padding-block: 0;
+    }
+
+    .site-header.has-mobile-menu .site-header__mobile-left:not([hidden]),
+    .site-header.has-mobile-menu .site-header__burger:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .site-header.has-mobile-menu .site-header__mobile-left {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+    }
+
+    .site-header.has-mobile-menu .site-header__logo {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: center;
+    }
+
+    .site-header.has-mobile-menu .site-header__logo img {
+        width: 70px;
+        max-height: 40px;
+    }
+
+    .site-header.has-mobile-menu .site-header__wordmark {
+        font-size: 16px;
+    }
+
+    .site-header.has-mobile-menu .site-header__right {
+        grid-column: 3;
+        grid-row: 1;
+    }
+
+    .site-header.has-mobile-menu .site-header__actions {
+        gap: 0;
+    }
+
+    .site-header.has-mobile-menu .site-header__inner .icon-btn {
+        width: 40px;
+        height: 44px;
+        padding: 7px;
+    }
+
+    .site-header.has-mobile-menu .site-header__inner .icon-btn svg {
+        width: 26px;
+        height: 26px;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .site-header.has-mobile-menu .site-header__inner .site-header__burger svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .site-header.has-mobile-menu .site-header__nav,
+    .site-header.has-mobile-menu .site-header__inner .site-header__search-form,
+    .site-header.has-mobile-menu .site-header__search-toggle,
+    .site-header.has-mobile-menu .site-header__search-close,
+    .site-header.has-mobile-menu .site-header__phone,
+    .site-header.has-mobile-menu .site-header__lang,
+    .site-header.has-mobile-menu .site-header__favorites,
+    .site-header.has-mobile-menu .site-header__account {
+        display: none;
+    }
+
+    .mobile-menu[open] {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        max-width: none;
+        height: 100%;
+        height: 100dvh;
+        max-height: none;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: #fff;
+        color: #141414;
+        font: inherit;
+        overflow: auto;
+        overscroll-behavior: contain;
+    }
+
+    .mobile-menu::backdrop {
+        background: #fff;
+    }
+
+    .mobile-menu > .site-header__announcement {
+        flex-shrink: 0;
+    }
+
+    .mobile-menu__inner {
+        flex: 1 0 auto;
+        padding-bottom: 48px;
+    }
+
+    .mobile-menu__toolbar {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 50px;
+    }
+
+    .mobile-menu__close {
+        position: absolute;
+        inset-inline-end: -8px;
+        top: 50%;
+        transform: translateY(-50%);
+    }
+
+    .mobile-menu__search.site-header__search-form {
+        min-height: 44px;
+        gap: 8px;
+        margin: 0 0 20px;
+    }
+
+    .mobile-menu__search .site-header__search-icon {
+        flex-basis: 24px;
+        width: 24px;
+        height: 24px;
+    }
+
+    .mobile-menu__search .site-header__search-submit svg {
+        width: 30px;
+        height: 26px;
+    }
+
+    .mobile-menu__personal {
+        display: grid;
+        margin-bottom: 10px;
+    }
+
+    .mobile-menu__personal a,
+    .mobile-menu__links a,
+    .mobile-menu__section > summary {
+        display: flex;
+        align-items: center;
+        min-height: 42px;
+        color: inherit;
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 1.375;
+        text-transform: uppercase;
+        text-decoration: none;
+    }
+
+    .mobile-menu__personal a {
+        gap: 8px;
+    }
+
+    .mobile-menu__personal svg {
+        flex: 0 0 16px;
+        width: 16px;
+        height: 16px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.2;
+    }
+
+    .mobile-menu__links {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .mobile-menu__section > summary {
+        justify-content: space-between;
+        gap: 16px;
+        list-style: none;
+        cursor: pointer;
+    }
+
+    .mobile-menu__section > summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-menu__section > summary::after {
+        content: "";
+        flex: 0 0 14px;
+        width: 14px;
+        height: 14px;
+        margin-right: 4px;
+        border-right: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
+        transform: translateY(-3px) rotate(45deg);
+    }
+
+    .mobile-menu__section[open] > summary::after {
+        transform: translateY(3px) rotate(225deg);
+    }
+
+    .mobile-menu__groups {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+        gap: 20px;
+        padding: 12px 0 20px;
+        font-size: 14px;
+        line-height: 1.357143;
+    }
+
+    .mobile-menu__group .catalog-menu__heading {
+        margin-bottom: 12px;
+    }
+
+    .mobile-menu__group .catalog-menu__links {
+        gap: 0;
+    }
+
+    .mobile-menu__group .catalog-menu__links a {
+        display: block;
+        padding-block: 8px;
+    }
+
+    .mobile-menu__promo {
+        position: relative;
+        flex: 0 0 auto;
+        align-self: flex-end;
+        width: min(100%, 336px);
+        padding: 32px 24px 28px;
+        background: #141414;
+        color: #fff;
+    }
+
+    .mobile-menu__promo[hidden] {
+        display: none;
+    }
+
+    .mobile-menu__promo p {
+        margin: 0 0 12px;
+        font-size: 14px;
+        line-height: 1.357143;
+    }
+
+    .mobile-menu__promo p.mobile-menu__promo-title {
+        padding-right: 20px;
+        font-size: 16px;
+        line-height: 1.375;
+        text-transform: uppercase;
+    }
+
+    .mobile-menu__promo-close {
+        position: absolute;
+        top: 20px;
+        right: 0;
+        color: #fff;
+    }
+
+    .mobile-menu__promo-close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    .mobile-menu__promo .ui-link {
+        padding: 8px 0 0;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .mobile-menu a:focus-visible,
+    .mobile-menu button:focus-visible,
+    .mobile-menu summary:focus-visible {
+        outline: 1px solid currentColor;
+        outline-offset: 3px;
+    }
+}
+
+// The fitting card occupies the otherwise empty lower-right part of the 768px layout.
+// Expanded navigation and narrow screens use normal document flow instead.
+@media (min-width: 650px) and (max-width: 991px) and (min-height: 560px) {
+    .mobile-menu:not(:has(.mobile-menu__section[open])):has(.mobile-menu__promo:not([hidden])) .mobile-menu__links {
+        max-width: calc(100% - 340px);
+    }
+
+    .mobile-menu:not(:has(.mobile-menu__section[open])) .mobile-menu__promo {
+        margin-top: -140px;
+    }
+}
+
+@media (max-width: 375px) {
+    .site-header.has-mobile-menu .site-header__inner .icon-btn {
+        width: 36px;
+        padding: 5px;
+    }
+
+    .mobile-menu__personal a,
+    .mobile-menu__links a,
+    .mobile-menu__section > summary {
+        font-size: 14px;
+    }
+}

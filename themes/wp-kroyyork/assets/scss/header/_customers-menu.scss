@@ -1,0 +1,58 @@
+// ==========================================================================
+// Customers mega menu (shared base: layout/_catalog-menu.scss)
+// ==========================================================================
+
+.customers-menu {
+    .customers-menu__inner {
+        grid-template-columns: 17% 17% 25.5% minmax(0, 1fr);
+    }
+
+    &__lookbook {
+        min-width: 0;
+    }
+
+    &__images {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+        gap: 10px;
+
+        > :only-child {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (min-width: 992px) and (max-width: 1024px) {
+        .customers-menu__inner {
+            grid-template-columns: 23.2% 17% 25.6% minmax(0, 1fr);
+        }
+
+        &__images {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .catalog-menu__image {
+            height: 298px;
+        }
+    }
+
+    @media (max-width: 991px) {
+        .customers-menu__inner {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        &__lookbook {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 575px) {
+        .customers-menu__inner {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        &__images {
+            gap: 8px;
+        }
+    }
+}

@@ -1,0 +1,55 @@
+services:
+  db:
+    image: mariadb:10.11
+    container_name: wp-kroyyork-db
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  wordpress:
+    image: wordpress:php8.4-apache
+    container_name: wp-kroyyork-wordpress
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: |
+        define('WP_ENVIRONMENT_TYPE', 'local');
+        define('WP_DEBUG_LOG', true);
+        define('WP_DEBUG_DISPLAY', false);
+        define('SCRIPT_DEBUG', true);
+    volumes:
+      - ./wordpress:/var/www/html
+      - ./themes/wp-kroyyork:/var/www/html/wp-content/themes/wp-kroyyork
+    depends_on:
+      db:
+        condition: service_healthy
+
+  scss:
+    image: node:20-alpine
+    container_name: wp-kroyyork-scss
+    working_dir: /var/www/html/wp-content/themes/wp-kroyyork
+    volumes:
+      - ./themes/wp-kroyyork:/var/www/html/wp-content/themes/wp-kroyyork
+    command: npx sass --watch assets/scss:assets/css --style=compressed
+    restart: unless-stopped
+
+volumes:
+  db_data:

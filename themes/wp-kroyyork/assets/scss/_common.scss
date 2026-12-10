@@ -1,0 +1,50 @@
+// ==========================================================================
+// Box Sizing
+// ==========================================================================
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+// ==========================================================================
+// Base Layout
+// ==========================================================================
+
+html {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    margin: 0;
+
+    font-family: $font-family-base;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.357143;
+}
+
+.site-header,
+.site-footer {
+    flex-shrink: 0;
+}
+
+.site-main {
+    flex: 1 0 auto;
+    min-width: 0;
+}
+
+// ==========================================================================
+// Container
+// ==========================================================================
+
+.container {
+    width: 100%;
+    max-width: $container-width;
+    padding-inline: $container-padding;
+    margin-inline: auto;
+}

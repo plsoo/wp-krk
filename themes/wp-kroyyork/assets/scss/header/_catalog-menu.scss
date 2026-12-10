@@ -1,0 +1,179 @@
+// ==========================================================================
+// Catalog mega menu
+// ===========================================================================
+
+.catalog-menu {
+    position: absolute;
+    z-index: 4;
+    inset-inline: 0;
+    top: 100%;
+    max-height: var(--catalog-menu-available-height, 75vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: #fff;
+    color: #141414;
+    font-size: 16px;
+    line-height: 1.375;
+
+    &[hidden] {
+        display: none;
+    }
+
+    &__inner {
+        display: grid;
+        grid-template-columns: 17% 25.5% minmax(0, 1fr);
+        padding-block: 24px 70px;
+    }
+
+    &__group {
+        min-width: 0;
+        padding-inline-end: 20px;
+    }
+
+    &__heading {
+        margin: 0 0 16px;
+        color: #777;
+        font: inherit;
+        text-transform: uppercase;
+    }
+
+    &__links {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    &__links a,
+    &__all,
+    &__promo {
+        color: inherit;
+        text-decoration: none;
+        text-underline-offset: 4px;
+    }
+
+    &__links a,
+    &__all {
+        &:hover,
+        &:focus-visible {
+            text-decoration: underline;
+        }
+    }
+
+    &__all {
+        display: inline-block;
+        margin-top: 16px;
+        font-weight: 600;
+    }
+
+    &__promos {
+        display: grid;
+        grid-template-columns: 1.57fr 1fr 1fr;
+        gap: 10px;
+        align-items: start;
+        min-width: 0;
+    }
+
+    &__promo {
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+
+        &--new { grid-column: 1; }
+        &--hits { grid-column: 2; }
+        &--sale { grid-column: 3; }
+
+        &:hover .catalog-menu__caption,
+        &:focus-visible .catalog-menu__caption {
+            text-decoration: underline;
+        }
+    }
+
+    &__image {
+        display: block;
+        width: 100%;
+        height: clamp(180px, 23vw, 300px);
+        object-fit: cover;
+        object-position: center;
+    }
+
+    &__caption {
+        text-transform: uppercase;
+    }
+
+    a:focus-visible {
+        outline: 1px solid currentColor;
+        outline-offset: 4px;
+    }
+
+    // Keep links and promo cards in a single row at 1024px.
+    @media (min-width: 992px) and (max-width: 1024px) {
+        font-size: 14px;
+        line-height: 1.357143;
+
+        &__inner {
+            grid-template-columns: 20.5% 22.2% minmax(0, 1fr);
+            min-height: 435px;
+            padding-block: 32px 64px;
+        }
+
+        &__group {
+            padding-inline-end: 12px;
+        }
+
+        &__promos {
+            grid-template-columns: minmax(0, 1.57fr) repeat(2, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        &__image {
+            height: 242px;
+        }
+    }
+
+    @media (max-width: 991px) {
+        &__inner {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 28px 16px;
+            padding-block: 24px 40px;
+        }
+
+        &__promos {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 575px) {
+        font-size: 14px;
+
+        &__inner {
+            gap: 24px 12px;
+            padding-block: 20px 28px;
+        }
+
+        &__group {
+            padding-inline-end: 0;
+        }
+
+        &__promos {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        &__image {
+            height: clamp(100px, 36vw, 200px);
+        }
+    }
+}
+
+.catalog-menu-backdrop {
+    position: fixed;
+    z-index: 19;
+    inset: 0;
+    background: rgb(255 255 255 / 78%);
+
+    &[hidden] {
+        display: none;
+    }
+}

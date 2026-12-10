@@ -1,0 +1,36 @@
+// ==========================================================================
+// Fonts
+// ==========================================================================
+
+$rawline-fonts: (
+    ("Thin",            100, normal),
+    ("ThinItalic",      100, italic),
+    ("ExtraLight",      200, normal),
+    ("ExtraLightItalic",200, italic),
+    ("Light",           300, normal),
+    ("LightItalic",     300, italic),
+    ("Regular",         400, normal),
+    ("Italic",          400, italic),
+    ("Medium",          500, normal),
+    ("Medium_1",        500, italic),
+    ("SemiBold",        600, normal),
+    ("SemiBoldItalic",  600, italic),
+    ("Bold",            700, normal),
+    ("BoldItalic",      700, italic),
+    ("ExtraBold",       800, normal),
+    ("ExtraBoldItalic", 800, italic),
+    ("Black",           900, normal),
+    ("BlackItalic",     900, italic)
+);
+
+@each $name, $weight, $style in $rawline-fonts {
+    @font-face {
+        font-family: "Rawline";
+        src:
+            url("../fonts/rawline/Rawline-#{$name}.woff2") format("woff2"),
+            url("../fonts/rawline/Rawline-#{$name}.woff") format("woff");
+        font-weight: $weight;
+        font-style: $style;
+        font-display: swap;
+    }
+}

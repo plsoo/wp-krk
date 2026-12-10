@@ -1,0 +1,62 @@
+// ==========================================================================
+// Headings
+// ==========================================================================
+
+h1,
+.h1 {
+    font-size: 64px;
+    font-weight: 400;
+    line-height: 1.234375;
+}
+
+h2,
+.h2 {
+    font-size: 46px;
+    font-weight: 400;
+    line-height: 1.391304;
+}
+
+h3,
+.h3 {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.5625;
+}
+
+h4,
+.h4 {
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.380952;
+    letter-spacing: 0.02em;
+}
+
+// ==========================================================================
+// Body text
+// ==========================================================================
+
+p,
+.text-base {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.357143;
+}
+
+.text-lg {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.375;
+}
+
+.text-bold {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+}
+
+.text-xs {
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.416667;
+}
